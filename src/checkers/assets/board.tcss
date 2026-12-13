@@ -10,12 +10,23 @@ Grid {
 .checkers-square {
   width: 6;
   height: 3;
+  border: none;
 }
 
 .checkers-square-odd {
   background: ansi_yellow;
 }
 
+.checkers-square-odd:hover {
+  background: ansi_bright_yellow;
+  color: black;
+}
+
 .checkers-square-even {
   background: ansi_white;
+}
+
+.checkers-square-even:hover {
+  background: ansi_bright_white;
+  color: black;
 }
