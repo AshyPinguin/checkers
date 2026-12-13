@@ -3,7 +3,8 @@ name = "checkers"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "Ashley",email = "ashypingu@gmail.com"}
+    {name = "Ashley",email = "ashypingu@gmail.com"},
+    {name = "foo",email = "foo.diego@proton.me"}
 ]
 readme = "README.md"
 requires-python = ">=3.14,<4.0"
