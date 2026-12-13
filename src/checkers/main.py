@@ -1,5 +1,8 @@
+from checkers.ui.app import Checkers
+
 def main():
-    print("Hello world!")
+    app = Checkers()
+    app.run()
 
 if __name__ == "__main__":
     main()

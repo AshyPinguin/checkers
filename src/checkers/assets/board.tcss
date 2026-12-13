@@ -1,0 +1,21 @@
+/* vim: ft=css */
+
+Grid {
+  grid-size: 8 8;
+  /* width is 8*6 and height is 8*3 */
+  width: 48; 
+  height: 24;
+}
+
+.checkers-square {
+  width: 6;
+  height: 3;
+}
+
+.checkers-square-odd {
+  background: ansi_yellow;
+}
+
+.checkers-square-even {
+  background: ansi_white;
+}
