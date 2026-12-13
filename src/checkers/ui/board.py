@@ -8,4 +8,5 @@ class Board(Grid):
     def compose(self) -> ComposeResult:
         for y in range(8):
             for x in range(8):
-                yield Square(x, y, classes=f"checkers-square checkers-square-{"odd" if (y + x) % 2 == 1 else "even"}", id=f"square-{x}-{y}")
+                odd = (y + x) % 2 == 1
+                yield Square(x, y, 1 if (y < 3 or y > 4) and odd else 0, y > 4, classes=f"checkers-square checkers-square-{"odd" if odd else "even"}", id=f"square-{x}-{y}")

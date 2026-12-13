@@ -15,19 +15,23 @@ class Square(Static):
             piece = 2
         return piece
 
-    def __init__(self, x: int, y: int, **kwargs):
+    def __init__(self, x: int, y: int, piece: int, white_side: bool, **kwargs):
+        super().__init__(**kwargs)
+
         self.x = x
         self.y = y
-        super().__init__(**kwargs)
+        self.piece = piece
+        if piece != 0:
+            self.white_side = white_side
 
     def render(self):
         if self.piece == 0:
-            return ""
+            # return ""
+            return f"({self.x}, {self.y})"
         elif self.piece == 1:
             return f" ,--, \n|    |\n '--' "
         else:
             return f" ,--, \n|king|\n '--' "
-        # return f"({self.x},{self.y})\n{self.piece}, {self.white_side}"
 
     def on_click(self) -> None: 
         if self.piece == 2:
