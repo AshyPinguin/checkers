@@ -58,7 +58,7 @@ class Connection():
     # Checks if an opened connection matches self.ip
     async def _check_connection(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         ip, _ = writer.get_extra_info("peername")
-        self.logger.debug(f"In check connection: {ip}")
+        self.logger.debug(f"checking connection from {ip}")
 
         if ip_address(ip) != ip_address(self.ip) or self.connected.is_set():
             self.logger.debug(f"Connection refused: {ip}")
@@ -69,26 +69,3 @@ class Connection():
             self.writer = writer
             self.reader = reader
             self.connected.set()
-
-    def print_info(self) -> None:
-        assert self.connected.is_set()
-        self.logger.debug(f"Connected to {self.ip}; Hosting = {self.hosting}")
-
-
-
-# Just for testing
-async def main() -> None:
-    logging.getLogger("asyncio").setLevel(logging.DEBUG)
-
-    ip = input("ip: ")
-    local = input("local: ")
-    hosting = input("hosting [y/n]: ").strip().lower() == "y"
-
-    conn: Connection = Connection(ip, local, hosting=hosting)
-    await conn.config()
-    await conn.connected.wait()
-
-    conn.print_info()
-
-if __name__ == "__main__":
-    asyncio.run(main())
