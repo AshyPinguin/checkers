@@ -53,14 +53,26 @@ class Connection():
                 host = self.local,
                 port = self.PORT,
             )
-        else:
-            self.reader, self.writer = await asyncio.open_connection(
-                local_addr = (self.local, 0),
-                port = self.PORT,
-                host = self.ip,
-            )
 
-            self.connected.set()
+        else:
+            timeout = 20
+            while not self.connected.is_set():
+                try:
+                    self.reader, self.writer = await asyncio.open_connection(
+                        local_addr = (self.local, 0),
+                        port = self.PORT,
+                        host = self.ip,
+                    )
+
+                    self.connected.set()
+                except ConnectionRefusedError as E:
+                    if timeout <= 0:
+                        raise ConnectionRefusedError("Timeout ended") from E
+
+                    await asyncio.sleep(1)
+                    timeout -= 1
+                else:
+                    self.connected.set()
 
     # Checks if an opened connection matches self.ip
     async def _check_connection(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
