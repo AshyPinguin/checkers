@@ -9,7 +9,7 @@ class Connection():
     PORT = 1024
 
     # TODO: allow caller to set logging level and logging file
-    def __init__(self, ip: str, local: str, hosting: bool = False) -> None:
+    def __init__(self, ip: str, local: str, logfile: str | None = None, loglevel: int | None = None, hosting: bool = False) -> None:
         """Creates a Connection object
         After calling init, it is necessary to await .config() and .connected.wait()
         before trying to use the object
@@ -26,11 +26,18 @@ class Connection():
         self.local = local
         self.ip = ip
 
-        self.logger = logging.getLogger(__name__)
-        self.handler = logging.StreamHandler()
-        self.logger.setLevel(logging.DEBUG)
-        self.handler.setLevel(logging.DEBUG)
-        self.logger.addHandler(self.handler)
+        # Be explicit, do you want logging or not?
+        assert (logfile and loglevel) or (not logfile and not loglevel)
+
+        self.logger = logging.getLogger("connection")
+        if logfile and loglevel:
+            handler = logging.FileHandler(filename=logfile, mode="w")
+            handler.setLevel(loglevel)
+            handler.setFormatter(logging.Formatter("%(asctime)s: %(message)s"))
+            self.logger.addHandler(handler)
+            self.logger.setLevel(loglevel)
+        else:
+            self.logger.disabled = True
 
     # This separation is needed because __init__ must return an object, not a coroutine,
     # and therefore cannot be async
