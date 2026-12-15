@@ -8,7 +8,6 @@ IP = IPv4Address | IPv6Address
 class Connection():
     PORT = 1024
 
-    # TODO: allow caller to set logging level and logging file
     def __init__(self, ip: str, local: str, logfile: str | None = None, loglevel: int | None = None, hosting: bool = False) -> None:
         """Creates a Connection object
         After calling init, it is necessary to await .config() and .connected.wait()
