@@ -2,6 +2,10 @@ from ipaddress import ip_address, IPv4Address, IPv6Address
 import asyncio
 import logging
 
+import checkers.logutils as logutils
+
+logger = logutils.new_logger(__name__)
+
 IP = IPv4Address | IPv6Address
 
 
@@ -24,16 +28,6 @@ class Connection():
         self.hosting = hosting
         self.local = local
         self.ip = ip
-
-        self.logger = logging.getLogger("connection")
-        if logfile and loglevel:
-            handler = logging.FileHandler(filename=logfile, mode="w")
-            handler.setLevel(loglevel)
-            handler.setFormatter(logging.Formatter("%(asctime)s: %(message)s"))
-            self.logger.addHandler(handler)
-            self.logger.setLevel(loglevel)
-        else:
-            self.logger.disabled = True
 
     # This separation is needed because __init__ must return an object, not a coroutine,
     # and therefore cannot be async
@@ -73,14 +67,14 @@ class Connection():
     # Checks if an opened connection matches self.ip
     async def _check_connection(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         ip, _ = writer.get_extra_info("peername")
-        self.logger.debug(f"checking connection from {ip}")
+        logger.debug(f"checking connection from {ip}")
 
         if ip_address(ip) != ip_address(self.ip) or self.connected.is_set():
-            self.logger.debug(f"Connection refused: {ip}")
+            logger.debug(f"Connection refused: {ip}")
             writer.close()
             await writer.wait_closed()
         else:
-            self.logger.debug(f"Connection accepted: {ip}")
+            logger.debug(f"Connection accepted: {ip}")
             self.writer = writer
             self.reader = reader
             self.connected.set()
