@@ -3,7 +3,7 @@ import checkers.logutils as logutils
 import logging
 
 def main():
-    logutils.init_logger("meow.log", logging.DEBUG)
+    logutils.logging_init("meow.log", logging.DEBUG)
 
     app = Checkers()
     app.run()
