@@ -25,9 +25,6 @@ class Connection():
         self.local = local
         self.ip = ip
 
-        # Be explicit, do you want logging or not?
-        assert (logfile and loglevel) or (not logfile and not loglevel)
-
         self.logger = logging.getLogger("connection")
         if logfile and loglevel:
             handler = logging.FileHandler(filename=logfile, mode="w")
